@@ -346,14 +346,23 @@ function watchAlerts() {
 }
 
 // ───────────────────────── pages ─────────────────────────
+// The top bar follows the share picked on the chart (tests show their real share; compare-only lines show LGEN).
+function headerCode() {
+  const c = (S.code || "LGEN").replace(/_TEST\d*$/, "");
+  const sh = S.shares.find(s => s.code === c);
+  return S.data[c] && !(sh && sh.compare_only) ? c : "LGEN";
+}
 function renderHeader() {
-  const d = lgen(); if (!d) return;
+  const code = headerCode(), d = S.data[code]; if (!d) return;
+  const usd = isUSD(code);
   const L = last(d), P = prevC(d), ch = P ? (L.c / P.c - 1) * 100 : 0;
-  $("top-price").textContent = p1(L.c) + "p";
+  $("top-code").textContent = code;
+  $("top-price").textContent = money(L.c, usd);
   const c = $("top-chg"); c.textContent = (ch >= 0 ? "+" : "") + ch.toFixed(2) + "%"; c.className = "chg " + (ch >= 0 ? "pos" : "neg");
-  const lv = S.live["LGEN.L"];
+  const lv = S.live[d.ticker];
   const t = lv ? new Date(lv.time).toLocaleTimeString("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" }) : null;
-  $("top-status").innerHTML = (marketOpen() ? '<span class="green">● Open</span>' : '<span class="muted">● Closed</span>') +
+  const open = usd ? usMarketOpen() : marketOpen();
+  $("top-status").innerHTML = (open ? '<span class="green">● Open</span>' : '<span class="muted">● Closed</span>') +
     "<br>" + (t ? (L.t === todayStr() ? "Live " : "Last ") + t : "Close " + fmtDate(L.t));
 }
 
@@ -699,6 +708,7 @@ function showShare(code) {
   if (!S.data[code]) return;
   S.code = code; $("share-pick").value = code;
   try { localStorage.setItem("share", code); } catch (e) {}
+  renderHeader();
   buildChart();
   showTf();
   S.newsTopic = "all"; renderNews(); refreshNews();
