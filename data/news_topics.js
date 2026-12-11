@@ -362,5 +362,81 @@ window.NEWS_TOPICS = {
     "must": "\\bAI\\b"
    }
   ]
+ },
+ "TGA": {
+  "region": "GB",
+  "label": "Thungela Resources",
+  "names": [
+   "\"Thungela\"",
+   "Thungela shares OR results OR dividend OR production",
+   "\"Ensham\" coal"
+  ],
+  "must": "Thungela|Ensham|\\bTGA\\b",
+  "topics": [
+   {
+    "id": "coal",
+    "label": "Coal price",
+    "q": [
+     "thermal coal price",
+     "Richards Bay coal price",
+     "Newcastle coal price"
+    ],
+    "must": "coal"
+   },
+   {
+    "id": "sa",
+    "label": "South Africa",
+    "q": [
+     "Transnet coal rail",
+     "South Africa rand",
+     "South Africa mining"
+    ],
+    "must": "Transnet|rand|South Africa|Eskom|mining"
+   },
+   {
+    "id": "peers",
+    "label": "Coal miners",
+    "q": [
+     "Glencore coal",
+     "Exxaro",
+     "Whitehaven Coal"
+    ],
+    "must": "Glencore|Exxaro|Whitehaven|coal"
+   }
+  ]
+ },
+ "CRWV": {
+  "region": "US",
+  "names": [
+   "\"CoreWeave\""
+  ],
+  "must": "CoreWeave|\\bCRWV\\b",
+  "topics": [
+   {
+    "id": "ai",
+    "label": "AI cloud",
+    "q": [
+     "\"AI data center\" GPU cloud",
+     "neocloud CoreWeave OR Nebius OR Oracle AI"
+    ],
+    "must": "\\bAI\\b|GPU|data cent|cloud|CoreWeave"
+   },
+   {
+    "id": "nvda",
+    "label": "Nvidia / chips",
+    "q": [
+     "Nvidia GPU OR earnings"
+    ],
+    "must": "Nvidia|GPU|chip"
+   },
+   {
+    "id": "aimkt",
+    "label": "AI stocks",
+    "q": [
+     "AI stocks bubble OR selloff OR rally"
+    ],
+    "must": "\\bAI\\b"
+   }
+  ]
  }
 };
