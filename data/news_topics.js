@@ -438,5 +438,47 @@ window.NEWS_TOPICS = {
     "must": "\\bAI\\b"
    }
   ]
+ },
+ "SER": {
+  "region": "GB",
+  "label": "Serica Energy",
+  "names": [
+   "\"Serica Energy\"",
+   "Serica shares OR results OR dividend OR production",
+   "\"Serica\" North Sea"
+  ],
+  "must": "Serica|\\bSQZ\\b|\\bSER\\b",
+  "topics": [
+   {
+    "id": "oil",
+    "label": "Oil & gas prices",
+    "q": [
+     "Brent crude price",
+     "UK gas price NBP",
+     "oil price OPEC"
+    ],
+    "must": "oil|crude|Brent|gas|OPEC"
+   },
+   {
+    "id": "tax",
+    "label": "North Sea tax",
+    "q": [
+     "Energy Profits Levy",
+     "North Sea windfall tax",
+     "North Sea licences"
+    ],
+    "must": "Energy Profits Levy|windfall|North Sea|EPL"
+   },
+   {
+    "id": "peers",
+    "label": "North Sea producers",
+    "q": [
+     "Harbour Energy",
+     "EnQuest",
+     "Ithaca Energy"
+    ],
+    "must": "Harbour|EnQuest|Ithaca|North Sea"
+   }
+  ]
  }
 };
